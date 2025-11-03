@@ -1,0 +1,93 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+
+/* GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #111;
+  color: #f1f1f1;
+  padding: 40px;
+  min-height: 100vh;
+}
+
+/* HEADINGS */
+h2 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #fff;
+}
+
+p {
+  font-size: 15px;
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+h3 {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 30px 0 10px;
+  color: #fff;
+}
+
+/* TABLE */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: #1a1a1a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead {
+  background: #222;
+}
+
+.table th, .table td {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.table th {
+  color: #fff;
+  font-weight: 500;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid #2b2b2b;
+}
+
+.table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: #272727;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 10px 22px;
+  background: #007bff;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #0066d6;
+  transform: translateY(-2px);
+}

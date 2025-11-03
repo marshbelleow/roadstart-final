@@ -1,0 +1,360 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #2e2e2e;
+  --sidebar: #1f1f1f;
+  --card: #212121;
+  --accent: #ffbf00;
+  --accent-2: #f59e0b;
+  --text: #f4f4f4;
+  --muted: #9aa3aa;
+  --radius: 14px;
+}
+
+/* ======= LAYOUT ======= */
+body {
+  margin: 0;
+   font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+.brand-img {
+  width: 140px;
+  margin-bottom: 50px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.nav-link {
+  color: var(--text);
+  text-decoration: none;
+  text-align: center;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 10px 0;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-link.active {
+  background: var(--accent);
+  color: #111;
+}
+
+.nav-link:hover {
+  background: var(--accent-2);
+  color: #111;
+}
+
+.logout {
+  margin-top: auto;
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  border-radius: var(--radius);
+  font-family: "Poppins", sans-serif; /* 👈 added line */
+  padding: 10px 0;
+  width: 100%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout:hover {
+  background: #fff;
+  color: #111;
+}
+/* ======= MAIN AREA ======= */
+.main {
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+p {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+/* ======= PRICING CONTAINER ======= */
+.pricing-container {
+  background-color: var(--card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ======= SCHOOL TABS ======= */
+.school-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--border-dark);
+  padding-bottom: 0.5rem;
+}
+
+.school-tabs a {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--muted);
+  background: transparent;
+  transition: 0.3s;
+}
+
+.school-tabs a:hover {
+  color: var(--accent);
+  background: rgba(255, 191, 0, 0.1);
+}
+
+.school-tabs a.active {
+  background: var(--accent);
+  color: #111;
+}
+
+/* ======= SELECTED SCHOOL CARD ======= */
+.selected-school-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--sidebar);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.selected-school-card .icon {
+  background: var(--accent);
+  color: #111;
+  font-weight: 700;
+  font-size: 1.2rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.selected-school-card h3 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.selected-school-card p {
+  margin: 0.25rem 0 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ======= TABLE HEADER SECTIONS ======= */
+.table-header {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-dark);
+  padding-bottom: 0.25rem;
+}
+
+/* ======= PRICING TABLE ======= */
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.pricing-table th,
+.pricing-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.pricing-table th {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.pricing-table td {
+  font-size: 0.95rem;
+}
+
+.pricing-table tr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  transition: 0.2s;
+}
+
+/* ======= BADGES ======= */
+/* ======= MARKET BADGES (Pastel, Clean) ======= */
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 999px;
+  font-family: "Poppins", sans-serif;
+  border: 1px solid transparent;
+}
+
+/* BELOW MARKET - Darker Mint Green */
+.badge-below-market {
+  background: #7cbb9e;   /* deeper mint */
+  color: #065f46;        /* darker green text */
+  border-color: #34d399;
+}
+
+/* AVERAGE - Darker Blue */
+.badge-average {
+  background: #8da6c5;   /* deeper soft blue */
+  color: #1e40af;        /* darker navy text */
+  border-color: #60a5fa;
+}
+
+/* ABOVE MARKET - Darker Peach Orange */
+.badge-above-market {
+  background: #cfb18e;   /* deeper peach */
+  color: #9a3412;        /* darker burnt orange text */
+  border-color: #fb923c;
+}
+
+
+/* ======= EDIT BUTTON ======= */
+.btn-edit {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 0.3rem 1rem;
+  transition: 0.3s;
+}
+
+.btn-edit:hover {
+  background: var(--accent);
+  color: #111;
+}
+
+/* ======= SUMMARY GRID ======= */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-dark);
+}
+
+.summary-card {
+  background-color: #363434;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+}
+
+.summary-card h4 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0;
+}
+
+.summary-card p {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 0.25rem;
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 768px) {
+  body {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1rem;
+  }
+
+  .brand-img {
+    width: 100px;
+    margin-bottom: 0;
+  }
+
+  .nav {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .main {
+    padding: 1.25rem;
+  }
+}
+
+.edit-input {
+  width: 100px;
+  padding: 6px;
+  background: #1f2937;   /* dark gray */
+  color: #fff;            /* white text */
+  border: 1px solid #4b5563;
+  border-radius: 4px;
+}
+.edit-input:focus {
+  outline: none;
+  border-color: #9ca3af;
+  background: #151516;
+}
+
+
+/* Dark scrollbar */
+::-webkit-scrollbar {
+  width: 10px;               /* scrollbar width */
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;       /* track color */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;          /* scrollbar color */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666;          /* hover color */
+}
+

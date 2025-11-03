@@ -1,0 +1,151 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body,
+html {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* Background image */
+.signup-page {
+  position: relative;
+  min-height: 100vh;
+background: url("/public/assets/signupbg.svg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* 👈 moves card to the right */
+  color: white;
+  padding-right: 6rem; /* 👈 adds spacing from the right edge */
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* 👈 ensure container aligns right */
+  width: 100%;
+}
+
+/* Signup card */
+.signup-card {
+  width: 450px;
+  background: rgba(202, 138, 4, 0.4);
+  backdrop-filter: blur(10px);
+  margin-right: 8rem;
+  border: 1px solid rgba(253, 224, 71, 0.3);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.signup-card h2 {
+  font-size: 2rem;  
+  font-weight: 700;
+  margin-right: 12rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 0.3rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: none;
+  border-radius: 10px;
+  background: rgba(253, 224, 71, 0.1);
+  color: white;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+input:focus {
+  border: 2px solid #fde047;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .eye-icon {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.8rem;
+  background: linear-gradient(to right, #facc15, #fbbf24);
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+button[type="submit"]:hover {
+  transform: scale(1.03);
+}
+
+.login-link {
+  margin-top: 1rem;
+  border-top: 1px solid rgba(253, 224, 71, 0.3);
+  padding-top: 0.8rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #fef9c3;
+}
+
+.login-link a {
+  color: white;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .signup-page {
+    justify-content: center; /* Center it again for small screens */
+    padding-right: 0;
+  }
+
+  .signup-card {
+    width: 90%;
+  }
+}

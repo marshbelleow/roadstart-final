@@ -1,0 +1,340 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+/* =======================
+   🌙 THEME VARIABLES
+======================= */
+:root {
+  --bg: #2e2e2e;
+  --sidebar: #1f1f1f;
+  --card: #212121;
+  --accent: #ffbf00;
+  --accent-2: #f59e0b;
+  --text: #f4f4f4;
+  --muted: #9aa3aa;
+  --radius: 14px;
+}
+
+/* =======================
+   🧱 LAYOUT
+======================= */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+.main {
+  padding: 40px 50px;
+}
+
+.header h1 {
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* =======================
+   📌 SIDEBAR
+======================= */
+.sidebar {
+  background: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+.brand-img {
+  width: 140px;
+  margin-bottom: 50px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.nav-link {
+  color: var(--text);
+  text-decoration: none;
+  text-align: center;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 10px 0;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-link.active {
+  background: var(--accent);
+  color: #111;
+}
+
+.nav-link:hover {
+  background: var(--accent-2);
+  color: #111;
+}
+
+.logout {
+  margin-top: auto;
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 10px 0;
+  width: 100%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout:hover {
+  background: #fff;
+  color: #111;
+}
+
+/* =======================
+   🔔 NOTIFICATION BUTTON
+======================= */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.notif-wrapper {
+  position: relative;
+  cursor: pointer;
+}
+
+.notif-icon {
+  width: 26px;
+  filter: brightness(1.2);
+}
+
+.notif-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #ff3b3b;
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* =======================
+   🔽 NOTIFICATION DROPDOWN
+======================= */
+.notif-dropdown {
+  position: absolute;
+  right: 0;
+  top: 35px;
+  width: 320px;
+  background: #2a2a2a;
+  border-radius: 10px;
+  padding: 10px;
+  display: none;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+  max-height: 450px;
+  overflow-y: auto;
+  z-index: 999;
+  scrollbar-width: none;
+}
+
+.notif-dropdown::-webkit-scrollbar {
+  display: none;
+}
+
+.notif-dropdown.show {
+  display: block;
+}
+
+.notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 10px;
+}
+
+.notif-item {
+  padding: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.notif-item.read {
+  opacity: 0.6;
+}
+
+.notif-item:last-child {
+  border-bottom: none;
+}
+
+.notif-item strong {
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.notif-item p {
+  margin: 2px 0;
+  font-size: 13px;
+}
+
+.notif-time {
+  font-size: 11px;
+  color: #aaa;
+}
+
+/* Buttons inside dropdown */
+.notif-actions button,
+.clear-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.notif-actions button {
+  color: var(--accent);
+  font-size: 0.875rem;
+  margin-left: 8px;
+}
+
+.notif-actions button:hover {
+  color: var(--accent-2);
+}
+
+.clear-btn {
+  color: #ff4d4f;
+}
+
+.clear-btn:hover {
+  color: #ff7875;
+}
+
+/* =======================
+   📊 KPI CARDS
+======================= */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 280px);
+  justify-content: center;
+  gap: 30px;
+  margin: 40px 0;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 25px 30px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.kpi {
+  position: relative;
+}
+
+.kpi .label {
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.kpi .icon {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+}
+
+.kpi .icon img {
+  width: 40px;
+  height: 40px;
+  opacity: 0.9;
+}
+
+.kpi .value {
+  font-size: 2rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.delta-number {
+  color: #28c76f;
+}
+
+/* =======================
+   📈 CHARTS
+======================= */
+.charts-section {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.chart-card {
+  background-color: var(--sidebar);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  flex: 1 1 45%;
+  max-width: 600px;
+  min-width: 300px;
+}
+
+.chart {
+  height: 250px;
+}
+
+/* =======================
+   📱 RESPONSIVE
+======================= */
+@media (max-width: 1100px) {
+  .kpis {
+    grid-template-columns: repeat(2, 280px);
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    grid-template-columns: 1fr;
+  }
+  .kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark scrollbar */
+::-webkit-scrollbar {
+  width: 10px;               /* scrollbar width */
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;       /* track color */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;          /* scrollbar color */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666;          /* hover color */
+}
+.notif-item.read .mark-read {
+  display: none;
+}

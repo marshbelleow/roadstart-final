@@ -1,0 +1,269 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+/* ===========================
+   GLOBAL RESET & BASE
+=========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #2a2a2a;
+  color: #fff;
+  height: 100vh;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(16, 16, 16, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 15px 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.container {
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.logo img {
+  height: 40px;
+}
+
+/* Center navbar links */
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 40px;
+}
+
+.nav-links a,
+.nav-right a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-right a:hover {
+  color: #ffdb0d;
+}
+
+/* Active link */
+.nav-links a.active,
+.nav-right a.active {
+  color: #ffdb0d;
+  font-weight: 600;
+}
+
+/* Right-side links */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Logout button styled as link */
+.logout-link {
+  background: none;
+  border: none;
+  color: #ddd;
+  cursor: pointer;
+  font: inherit;
+}
+
+.logout-link:hover {
+  color: #f87171;
+}
+
+/* ===========================
+   NOTIFICATION ICON (NAV)
+=========================== */
+.notification {
+  position: relative;
+}
+
+.notification i {
+  color: #fff;
+  transition: color 0.2s ease;
+}
+
+.notification:hover i,
+.notification.active i {
+  color: #ffdb0d;
+}
+
+/* Badge */
+.notification .badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background: #facc15;
+  color: #000;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 6px;
+  display: none;
+}
+
+/* ===========================
+   NOTIFICATION PAGE
+=========================== */
+.notifications {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.notifications h2 {
+  margin-top: 150px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #ccc;
+  font-size: 14px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.unread-badge {
+  background: #c0392b;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-left: 10px;
+}
+
+/* ===========================
+   NOTIFICATION LIST
+=========================== */
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  /* REMOVE these: */
+  /* max-height: calc(100vh - 200px); */
+  /* overflow-y: auto; */
+  padding-right: 10px;
+}
+
+
+/* Scrollbar */
+.notification-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.notification-list::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+.notification-list::-webkit-scrollbar-thumb:hover {
+  background: #ffdb0d;
+}
+
+/* ===========================
+   NOTIFICATION ITEM
+=========================== */
+.notification-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  padding: 1rem;
+  background: #383836;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 15px; /* ✅ Added spacing */
+}
+
+.notification-item.unread {
+  border-left: 5px solid #ffb300;
+}
+
+.notification-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #777;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.notification-actions button:hover {
+  color: #ffb300;
+}
+
+/* ===========================
+   EMPTY STATE
+=========================== */
+.placeholder {
+  text-align: center;
+  margin-top: 50px;
+  color: #ffdb0d;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  .notifications {
+    margin-top: 120px;
+    padding: 0 10px;
+  }
+
+  .notification-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .notification-actions {
+    width: 100%;
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+}
+
+/* Dark scrollbar */
+::-webkit-scrollbar {
+  width: 10px;               /* scrollbar width */
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;       /* track color */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;          /* scrollbar color */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666;          /* hover color */
+}

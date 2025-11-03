@@ -1,0 +1,432 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #2e2e2e;
+  --sidebar: #1f1f1f;
+  --card: #212121;
+  --accent: #ffbf00;
+  --accent-hover: #f59e0b;
+  --text: #f4f4f4;
+  --muted: #9aa3aa;
+  --radius: 14px;
+  --danger: #ff5a5f;
+  --border: #383838;
+}
+
+/* ======= LAYOUT ======= */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+/* ======= SIDEBAR ======= */
+.sidebar {
+  background: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+.brand-img {
+  width: 140px;
+  margin-bottom: 50px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.nav-link {
+  color: var(--text);
+  text-decoration: none;
+  text-align: center;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 10px 0;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-link.active {
+  background: var(--accent);
+  color: #111;
+}
+
+.nav-link:hover {
+  background: var(--accent-hover);
+  color: #111;
+}
+
+.logout {
+  margin-top: auto;
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  border-radius: var(--radius);
+  font-family: inherit;
+  padding: 10px 0;
+  width: 100%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout:hover {
+  background: #fff;
+  color: #111;
+}
+
+/* ======= MAIN ======= */
+.main {
+  padding: 20px 30px;
+}
+
+.section {
+  margin: 0 auto;
+}
+
+/* ======= HEADER TEXTS ======= */
+.header h1,
+.header h2,
+.header h3 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 6=20px;
+  line-height: 1.2;
+}
+
+.header h1 {
+  font-size: 2rem;         /* Large dashboard title */
+}
+
+.header h2 {
+  font-size: 2rem;       /* Section title */
+}
+
+.header h3 {
+  font-size: 1.0rem;       /* Subsection or smaller title */
+}
+
+.header .muted,
+.stats-section .muted {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+
+/* ===========================
+   USER STATISTICS SECTION
+   =========================== */
+.stats-section {
+  margin-top: 2.5rem;
+}
+
+.stats-section h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.stats-section .muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+/* KPI CARDS */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.card.kpi {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 25px 30px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  color: var(--text);
+}
+
+.card.kpi .label {
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.card.kpi .value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.card.kpi .small {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@media (max-width: 1100px) {
+  .kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===========================
+   SEARCH BAR
+   =========================== */
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-bar input[type="text"] {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #2b2b2b;
+  color: var(--text);
+  font-size: 0.95rem;
+  width: 280px;
+}
+
+.search-bar input::placeholder {
+  color: #bbb;
+}
+
+.search-bar button {
+  background-color: var(--accent);
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.search-bar button:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Responsive: stack vertically on small screens */
+@media (max-width: 600px) {
+  .search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-bar input,
+  .search-bar button {
+    width: 100%;
+  }
+}
+
+/* ===========================
+   USER TABLE
+   =========================== */
+.card {
+  background-color: var(--card);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 2.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead tr {
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.table th,
+.table td {
+  padding: 1rem;
+}
+
+.table th {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.table td {
+  color: var(--text);
+  font-size: 0.95rem;
+  border-bottom: 1px solid #333;
+}
+
+.table .align-right {
+  text-align: right;
+}
+
+.table .align-center {
+  text-align: center;
+}
+
+/* USER AVATAR + META */
+.user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  background-color: var(--accent);
+  color: #111;
+  font-weight: 700;
+  font-size: 1rem;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.meta .name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ===========================
+   BUTTONS
+   =========================== */
+.btn {
+  color: var(--accent);
+  text-decoration: none;
+  margin-right: 1rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  color: var(--accent-hover);
+}
+
+.btn img {
+  width: 14px;
+  opacity: 0.8;
+}
+
+.btn.danger {
+  color: var(--danger);
+}
+
+.btn.danger:hover {
+  color: #ff8589;
+}
+
+/* DELETE BUTTON STYLING */
+.btn.delete {
+  background: var(--danger);
+  color: #fff !important;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn.delete:hover {
+  background: #ff767a;
+  transform: translateY(-1px);
+}
+
+.btn.delete:active {
+  background: #e0474c;
+  transform: translateY(0);
+}
+
+.btn.btn.delete img {
+  width: 14px;
+  filter: brightness(0) invert(1); /* makes icon white */
+  opacity: 0.9;
+}
+
+/* ===========================
+   PAGINATION
+   =========================== */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.pagination .page-link {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 12px;
+  margin: 0 4px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.pagination .page-link:hover {
+  background: var(--accent);
+  color: #111;
+}
+
+.pagination .active .page-link {
+  background: var(--accent);
+  color: #111;
+  border-color: var(--accent);
+}
+
+/* Dark scrollbar */
+::-webkit-scrollbar {
+  width: 10px;               /* scrollbar width */
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;       /* track color */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;          /* scrollbar color */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666;          /* hover color */
+}

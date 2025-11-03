@@ -1,0 +1,112 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html, body {
+  height: 100%;
+  background: url("/public/assets/signupbg.svg") center/cover no-repeat;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Main container */
+.container {
+  display: flex;
+  justify-content: flex-end; /* 👈 positions the card to the right */
+  align-items: center;
+  min-height: 100vh;
+  padding-right: 6rem; /* spacing from right edge */
+}
+
+/* Verification card */
+.signup-box {
+  width: 420px;
+  background: rgba(202, 138, 4, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(253, 224, 71, 0.3);
+  border-radius: 20px;
+  padding: 2.5rem;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  animation: fadeInUp 0.6s ease-in-out;
+}
+
+.signup-box h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.signup-box p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Success message */
+.signup-box p[style*="green"] {
+  margin-top: -0.5rem;
+  margin-bottom: 1rem;
+  color: #86efac !important;
+  font-weight: 600;
+}
+
+/* Buttons */
+.login-btn {
+  width: 100%;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(to right, #facc15, #fbbf24);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.6);
+}
+
+/* Logout button override */
+form[action*="logout"] .login-btn {
+  background: linear-gradient(to right, #ef4444, #dc2626);
+}
+
+form[action*="logout"] .login-btn:hover {
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .container {
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .signup-box {
+    width: 90%;
+    max-width: 400px;
+  }
+}
