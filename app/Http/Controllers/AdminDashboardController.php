@@ -20,7 +20,7 @@ class AdminDashboardController extends Controller
     // ==============================
     // ✅ Basic KPIs
     // ==============================
-    $totalUsers     = User::count();
+    $totalUsers = User::whereNull('role')->orWhere('role', '!=', 'admin')->count();
     $lessonsBooked  = Booking::count();
     $activeBookings = Booking::whereIn('status', ['Accepted', 'Pending'])->count();
 
@@ -59,16 +59,26 @@ $computeDelta = function (int $current, int $previous, array $fallbackSeries = [
 };
 
 // --- Users (Realistic Growth) ---
-$usersThisMonth = User::whereBetween('created_at', [$thisMonthStart, $now])->count();
-$usersLastMonth = User::whereBetween('created_at', [$lastMonthStart, $lastMonthEnd])->count();
+$usersThisMonth = User::where(function($q) {
+    $q->whereNull('role')->orWhere('role', '!=', 'admin');
+})->whereBetween('created_at', [$thisMonthStart, $now])->count();
+
+$usersLastMonth = User::where(function($q) {
+    $q->whereNull('role')->orWhere('role', '!=', 'admin');
+})->whereBetween('created_at', [$lastMonthStart, $lastMonthEnd])->count();
+
 
 // fallback: counts for the 3 months before last month (so we can compute a rolling avg if last month is 0)
-$usersPrev3 = User::whereBetween('created_at', [$now->copy()->subMonths(4)->startOfMonth(), $lastMonthEnd])
+$usersPrev3 = User::where(function($q) {
+        $q->whereNull('role')->orWhere('role', '!=', 'admin');
+    })
+    ->whereBetween('created_at', [$now->copy()->subMonths(4)->startOfMonth(), $lastMonthEnd])
     ->selectRaw('YEAR(created_at) as y, MONTH(created_at) as m, COUNT(*) as cnt')
     ->groupBy('y','m')
     ->orderBy('y','asc')->orderBy('m','asc')
     ->pluck('cnt')
     ->toArray();
+
 
 $totalUsersDelta = $computeDelta($usersThisMonth, $usersLastMonth, $usersPrev3);
 

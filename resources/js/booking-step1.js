@@ -5,7 +5,7 @@ const schools = [
     address: "Perez Blvd, Dagupan City, 2400 Pangasinan",
     theoretical: 1300,
     practical: 1800,
-    rating: 4.8,
+    rating: 4.3,
     tags: ["Certified Instructors", "Modern Vehicles", "Flexible Schedule"],
   },
   {
@@ -13,7 +13,7 @@ const schools = [
     address: "39VC+72, Bonuan, Dagupan City, 2400 Pangasinan",
     theoretical: 1200,
     practical: 1600,
-    rating: 4.6,
+    rating: 4.9,
     tags: ["20+ Years Experience", "High Pass Rate", "Certified Instructors"],
   },
   {
@@ -21,7 +21,7 @@ const schools = [
     address: "229 Perez Blvd, Dagupan City, Pangasinan",
     theoretical: 1400,
     practical: 1800,
-    rating: 4.9,
+    rating: 4.6,
     tags: ["Premium Service", "Latest Technology", "Expert Instructors"],
   },
   {
@@ -29,7 +29,7 @@ const schools = [
     address: "4 Perez Blvd, Downtown District, Dagupan City, Pangasinan",
     theoretical: 1300,
     practical: 1500,
-    rating: 4.5,
+    rating: 4.7,
     tags: ["Premium Service", "Latest Technology", "Expert Instructors"],
   },
 ];

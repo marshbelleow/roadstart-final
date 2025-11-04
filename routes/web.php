@@ -128,6 +128,7 @@ Route::delete('/users/{id}', [AdminDashboardController::class, 'deleteUser'])->n
     Route::post('/notifications/clear', [NotificationController::class, 'clearAdminNotifications'])->name('notifications.clear');
     Route::post('/notifications/mark-read/{id}', [NotificationController::class, 'ajaxMarkAsRead'])
     ->name('notifications.markRead');
+
     Route::delete('/notifications/delete/{id}', [AdminDashboardController::class, 'deleteNotification'])->name('notifications.delete');
 
     Route::middleware('auth')->get('/notifications/data', [NotificationController::class, 'getUserNotifications'])
